@@ -184,7 +184,9 @@ const MIN_DELIVERY_ORDER = 500;
 
 /* ===== Состояние ===== */
 const tg = window.Telegram ? window.Telegram.WebApp : null;
-const inTelegram = !!(tg && tg.initData);
+// Внутри Telegram platform = ios / android / tdesktop / web… Вне Telegram — "unknown".
+// По initData проверять нельзя: при запуске кнопкой клавиатуры Telegram его не передаёт.
+const inTelegram = !!(tg && tg.platform && tg.platform !== "unknown");
 const cart = {};                    // id -> qty
 let category = "all", query = "", screen = "menu";
 let mode = "pickup", pickupTime = "15";
